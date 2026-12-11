@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SentinelGuard Pro — Settings</title>
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span id="logo"></span><div><h1>Security policy</h1><p class="muted small">Changes save automatically</p></div></div>
+    <button class="btn" id="dashBtn"><span data-icon="grid" data-size="15"></span>Dashboard</button>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h3>Protection mode</h3>
+      <div class="modes" id="modes" role="radiogroup" aria-label="Protection mode">
+        <label class="mode-card"><input type="radio" name="mode" value="monitor" /><span><b>Monitor</b><em>Scan and log everything. Never cancels a download.</em></span></label>
+        <label class="mode-card"><input type="radio" name="mode" value="balanced" /><span><b>Balanced</b><em>Cancels and deletes downloads scored Malicious (65+).</em></span></label>
+        <label class="mode-card"><input type="radio" name="mode" value="strict" /><span><b>Strict</b><em>Also blocks Suspicious downloads (45+). For shared or lab machines.</em></span></label>
+      </div>
+      <div class="opt"><div><b>Live protection</b><p class="muted small">Intercept every http(s) download, pause it, scan it, then release or remove it.</p></div><label class="switch"><input type="checkbox" data-key="protectionEnabled" /><span class="slider"></span></label></div>
+      <div class="opt"><div><b>Auto-block threats</b><p class="muted small">Turn off to only warn, whatever the mode.</p></div><label class="switch"><input type="checkbox" data-key="autoBlockMalicious" /><span class="slider"></span></label></div>
+    </section>
+
+    <section class="card">
+      <h3>Website protection <span class="muted">toolbar icon: ✓ safe · ! careful · ✕ dangerous</span></h3>
+      <div class="opt"><div><b>Check every website I open</b><p class="muted small">Looks at the address (look-alike names, raw IPs, risky endings…) and shows the result on the icon. Your browsing history is not stored.</p></div><label class="switch"><input type="checkbox" data-key="siteCheckEnabled" /><span class="slider"></span></label></div>
+    </section>
+
+    <section class="card">
+      <h3>VirusTotal <span class="muted">free API key · 70+ antivirus engines</span></h3>
+      <label for="vtKey"><b>API key</b></label>
+      <div class="keyrow"><input id="vtKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your VirusTotal API key" /><button class="btn" id="vtTest">Test</button><button class="btn primary" id="vtSave">Save</button></div>
+      <p id="vtStatus" class="small" style="margin-top:6px"></p>
+      <p class="muted small" style="margin-top:6px">Get a free key: create an account at virustotal.com, open your profile and copy the API key. The free plan allows 4 lookups a minute and 500 a day; results are cached for 24 hours.</p>
+      <div class="opt"><div><b>Check website domains</b><p class="muted small">Sends only the domain name (for example <span class="mono">example.com</span>).</p></div><label class="switch"><input type="checkbox" data-key="vtCheckSites" /><span class="slider"></span></label></div>
+      <div class="opt"><div><b>Check downloaded files by hash</b><p class="muted small">Sends only the file's SHA-256 fingerprint. The file itself is never uploaded.</p></div><label class="switch"><input type="checkbox" data-key="vtCheckHashes" /><span class="slider"></span></label></div>
+    </section>
+
+    <section class="card">
+      <h3>Alerts</h3>
+      <div class="opt"><div><b>Desktop notifications</b><p class="muted small">Tell me when a download is blocked or flagged.</p></div><label class="switch"><input type="checkbox" data-key="notifications" /><span class="slider"></span></label></div>
+      <div class="opt"><div><b>Also notify for clean files</b><p class="muted small">Useful for demos; noisy for daily use.</p></div><label class="switch"><input type="checkbox" data-key="notifyOnSafe" /><span class="slider"></span></label></div>
+      <div class="opt"><div><b>Open the report automatically</b><p class="muted small">Opens the forensic report in a background tab for flagged files.</p></div><label class="switch"><input type="checkbox" data-key="autoOpenReport" /><span class="slider"></span></label></div>
+    </section>
+
+    <section class="card">
+      <h3>Detection tuning</h3>
+      <div class="opt col">
+        <div class="row-between"><b>Entropy alert threshold</b><span class="mono" id="entVal">7.2</span></div>
+        <input type="range" id="entropyThreshold" data-key="entropyThreshold" min="6" max="8" step="0.1" />
+        <p class="muted small">Lower is more sensitive. Compressed formats (ZIP, PNG, MP4…) are exempt automatically; 7.2 suits most users.</p>
+      </div>
+      <div class="two">
+        <div><label for="maxScanMB"><b>Largest portion to scan</b></label>
+          <select id="maxScanMB" data-key="maxScanMB"><option value="4">4 MB</option><option value="8">8 MB</option><option value="16">16 MB</option><option value="32">32 MB</option><option value="64">64 MB</option></select>
+          <p class="muted small">Bigger files are scanned from the start up to this size.</p></div>
+        <div><label for="timeoutSec"><b>Scan time limit</b></label>
+          <select id="timeoutSec" data-key="timeoutSec"><option value="5">5 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="30">30 s</option></select>
+          <p class="muted small">If a server is slower, the file is judged by metadata.</p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Domain policy</h3>
+      <div class="two">
+        <div><label for="whitelist"><b>Trusted domains</b></label><textarea id="whitelist" rows="6" placeholder="one domain per line"></textarea><p class="muted small">Downloads from these sites (and subdomains) skip scanning.</p></div>
+        <div><label for="blocklist"><b>Blocked domains</b></label><textarea id="blocklist" rows="6" placeholder="one domain per line"></textarea><p class="muted small">Downloads from these sites are cancelled instantly.</p></div>
+      </div>
+      <button class="btn primary" id="saveDomains" style="margin-top:10px">Save domain lists</button>
+    </section>
+
+    <section class="card">
+      <h3>Appearance</h3>
+      <div class="opt"><div><b>Theme</b></div><select id="theme" data-key="theme" style="width:160px"><option value="auto">Match system</option><option value="dark">Dark</option><option value="light">Light</option></select></div>
+    </section>
+
+    <section class="card">
+      <h3>Your data <span class="muted">stored only in this browser</span></h3>
+      <div class="btns">
+        <button class="btn" id="exportSettings"><span data-icon="download" data-size="15"></span>Export settings</button>
+        <button class="btn" id="importSettings"><span data-icon="upload" data-size="15"></span>Import settings</button>
+        <button class="btn" id="resetSettings">Reset to defaults</button>
+        <button class="btn danger" id="clearHistory"><span data-icon="trash" data-size="15"></span>Clear scan history</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json" hidden />
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

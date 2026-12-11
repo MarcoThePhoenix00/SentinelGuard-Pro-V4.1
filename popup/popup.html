@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SentinelGuard Pro</title>
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span id="logo"></span>
+      <div>
+        <h1>SentinelGuard <b>Pro</b></h1>
+        <p id="statusLine" class="muted small">Loading…</p>
+      </div>
+    </div>
+    <div class="actions">
+      <label class="switch" title="Live protection on/off">
+        <input type="checkbox" id="shieldToggle" aria-label="Live protection" />
+        <span class="slider"></span>
+      </label>
+      <button class="icon-btn" id="dashBtn" data-icon="grid" title="Open dashboard" aria-label="Open dashboard"></button>
+      <button class="icon-btn" id="optBtn" data-icon="sliders" title="Settings" aria-label="Open settings"></button>
+    </div>
+  </header>
+
+  <section id="siteCard" class="site card" aria-live="polite"></section>
+
+  <section class="hero card" aria-label="Protection overview">
+    <div class="hero-gauge" id="heroGauge"></div>
+    <div class="hero-side">
+      <div class="stats">
+        <div><b id="statScanned">0</b><span>Scanned</span></div>
+        <div class="s-danger"><b id="statBlocked">0</b><span>Blocked</span></div>
+        <div class="s-warn"><b id="statSuspicious">0</b><span>Flagged</span></div>
+      </div>
+      <div id="heroSpark" class="spark-box"></div>
+      <div class="muted small">Risk score of your last scans</div>
+    </div>
+    <div class="mode-row" role="group" aria-label="Protection mode">
+      <button class="mode" data-mode="monitor">Monitor</button>
+      <button class="mode" data-mode="balanced">Balanced</button>
+      <button class="mode" data-mode="strict">Strict</button>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" role="tab" data-tab="feedTab" data-icon="activity" data-label="Feed"></button>
+    <button class="tab" role="tab" data-tab="scanTab" data-icon="scan" data-label="Scan file"></button>
+    <button class="tab" role="tab" data-tab="urlTab" data-icon="link" data-label="Check URL"></button>
+    <button class="tab" role="tab" data-tab="labTab" data-icon="flask" data-label="Lab"></button>
+  </nav>
+
+  <main>
+    <section id="feedTab" class="panel active" role="tabpanel">
+      <div class="toolbar">
+        <div class="search"><span data-icon="search" data-size="14"></span><input id="feedSearch" type="search" placeholder="Search name, type or hash" aria-label="Search scans" /></div>
+        <button id="clearBtn" class="icon-btn" data-icon="trash" title="Clear history" aria-label="Clear history"></button>
+      </div>
+      <div class="chips" id="feedChips">
+        <button class="chip active" data-f="ALL">All</button>
+        <button class="chip" data-f="SAFE">Safe</button>
+        <button class="chip" data-f="SUSPICIOUS">Suspicious</button>
+        <button class="chip" data-f="MALICIOUS">Malicious</button>
+      </div>
+      <div id="feedList" class="list"></div>
+    </section>
+
+    <section id="scanTab" class="panel" role="tabpanel">
+      <div id="dropZone" class="drop" tabindex="0" role="button" aria-label="Choose or drop files to inspect">
+        <span data-icon="upload" data-size="26"></span>
+        <p><strong>Drop files here</strong> or click to choose</p>
+        <span class="muted small">Nothing leaves your computer. Checks type, structure, entropy, hashes and indicators.</span>
+        <input type="file" id="fileInput" multiple hidden />
+      </div>
+      <div id="scanResults" class="list"></div>
+    </section>
+
+    <section id="urlTab" class="panel" role="tabpanel">
+      <label for="urlInput" class="muted small">Paste a download link or a suspicious web address</label>
+      <div class="url-row">
+        <input id="urlInput" type="text" placeholder="https://example.com/invoice.pdf.exe" autocomplete="off" spellcheck="false" />
+        <button id="scanUrlBtn" class="btn primary">Check</button>
+      </div>
+      <div id="urlResult" class="list"></div>
+    </section>
+
+    <section id="labTab" class="panel" role="tabpanel">
+      <div class="lab-intro">
+        <div>
+          <strong>Detection test lab</strong>
+          <p class="muted small">Runs the engine against harmless in-memory samples: fake disguised executables, hidden archives, an EICAR test file and phishing-style links. Use it to prove the detector works.</p>
+        </div>
+        <button id="runLabBtn" class="btn primary"><span data-icon="play" data-size="14"></span>Run</button>
+      </div>
+      <div id="labSummary"></div>
+      <div id="labList" class="list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="engineInfo" class="muted small"></span>
+    <button id="openDash2" class="text-btn">Open command center</button>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

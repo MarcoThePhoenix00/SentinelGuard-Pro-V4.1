@@ -1,0 +1,81 @@
+body { width: 420px; min-height: 600px; display: flex; flex-direction: column; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 10px; }
+.brand { display: flex; gap: 10px; align-items: center; }
+.brand h1 { font-size: 16px; font-weight: 700; line-height: 1.1; } .brand h1 b { color: var(--accent); font-weight: 700; }
+.actions { display: flex; align-items: center; gap: 8px; }
+
+.hero { margin: 0 14px; display: grid; grid-template-columns: 150px 1fr; gap: 4px 14px; align-items: center; padding: 12px 14px 12px; background: linear-gradient(160deg, var(--panel), color-mix(in srgb, var(--panel) 80%, var(--accent) 8%)); }
+.hero-gauge { padding-top: 4px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.stats div { display: flex; flex-direction: column; }
+.stats b { font: 700 22px/1.1 "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+.stats span { font-size: 11px; color: var(--muted); }
+.s-danger b { color: var(--danger); } .s-warn b { color: var(--warn); }
+.spark-box { margin-top: 8px; }
+.mode-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; padding: 3px; background: var(--bg); border-radius: 10px; }
+.mode { border: 0; background: transparent; color: var(--muted); padding: 6px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 12px; }
+.mode:hover { color: var(--text); }
+.mode.active { background: var(--accent); color: var(--accent-ink); }
+
+.tabs { display: flex; gap: 2px; padding: 12px 14px 0; border-bottom: 1px solid var(--line-soft); margin-top: 4px; }
+.tab { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: var(--muted); padding: 8px 10px; font-weight: 600; font-size: 12px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+main { flex: 1; padding: 12px 14px 50px; }
+.panel { display: none; } .panel.active { display: block; }
+.toolbar { display: flex; gap: 8px; margin-bottom: 8px; }
+.search { position: relative; flex: 1; }
+.search [data-icon] { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); display: flex; }
+.search input { padding-left: 31px; }
+.chips { display: flex; gap: 6px; margin-bottom: 10px; }
+.list { display: grid; gap: 8px; max-height: 300px; overflow-y: auto; padding-right: 2px; }
+#scanResults, #urlResult { max-height: none; margin-top: 10px; }
+#labList { max-height: 250px; margin-top: 8px; }
+
+.row { position: relative; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 11px; padding: 9px 11px 9px 14px; cursor: pointer; overflow: hidden; }
+.row::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--safe); }
+.row.SUSPICIOUS::before { background: var(--warn); } .row.MALICIOUS::before { background: var(--danger); }
+.row:hover { border-color: var(--line); }
+.row-main { display: flex; align-items: center; gap: 10px; }
+.row-text { flex: 1; min-width: 0; }
+.row-name { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-score { text-align: right; line-height: 1.15; }
+.row-score b { font: 700 18px "Segoe UI Variable Display", "Segoe UI", sans-serif; display: block; }
+.row-detail { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.row.open .row-detail { display: block; }
+.row-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+.drop { border: 1.5px dashed var(--line); border-radius: 14px; text-align: center; padding: 26px 16px; cursor: pointer; display: grid; gap: 4px; justify-items: center; color: var(--muted); transition: border-color .15s, background .15s; }
+.drop:hover, .drop.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--text); }
+.drop p { color: var(--text); }
+
+.result { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px; padding: 12px; display: grid; gap: 10px; }
+.result-head { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; }
+.result-head h4 { font-size: 13.5px; word-break: break-all; margin-bottom: 3px; }
+.url-row { display: flex; gap: 8px; margin-top: 6px; }
+
+.lab-intro { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.lab-intro p { margin-top: 2px; }
+.lab-row { display: grid; grid-template-columns: 22px 1fr auto; gap: 9px; align-items: center; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 10px; padding: 8px 10px; }
+.lab-row .ok { color: var(--safe); display: flex; } .lab-row .no { color: var(--danger); display: flex; }
+.lab-row .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lab-sum { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+.lab-sum.good { background: var(--safe-bg); color: var(--safe); } .lab-sum.bad { background: var(--danger-bg); color: var(--danger); }
+
+footer { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 9px 16px; background: var(--panel); border-top: 1px solid var(--line-soft); }
+.text-btn { background: none; border: 0; color: var(--accent); font-weight: 600; font-size: 11.5px; cursor: pointer; }
+.text-btn:hover { text-decoration: underline; }
+
+.site { margin: 0 14px 10px; display: grid; grid-template-columns: 46px 1fr; gap: 4px 12px; align-items: center; position: relative; overflow: hidden; padding: 12px 14px 12px 16px; }
+.site::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--muted); }
+.site.SAFE::before { background: var(--safe); } .site.SUSPICIOUS::before { background: var(--warn); } .site.MALICIOUS::before { background: var(--danger); }
+.site-ico { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--raised); color: var(--muted); }
+.site.SAFE .site-ico { background: var(--safe-bg); color: var(--safe); } .site.SUSPICIOUS .site-ico { background: var(--warn-bg); color: var(--warn); } .site.MALICIOUS .site-ico { background: var(--danger-bg); color: var(--danger); }
+.site h2 { font-size: 14.5px; line-height: 1.2; }
+.site .host { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-extra { grid-column: 1 / -1; display: grid; gap: 7px; margin-top: 4px; }
+.site-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.site-chips a { color: inherit; text-decoration: none; }
+.site-chips a.pill:hover { border-color: var(--accent); }

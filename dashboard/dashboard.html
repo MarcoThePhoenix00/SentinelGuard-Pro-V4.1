@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SentinelGuard Pro — Command Center</title>
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span id="logo"></span><div><h1>Command Center</h1><p id="sub" class="muted small"></p></div></div>
+    <div class="bar-actions">
+      <label class="switch" title="Live protection"><input type="checkbox" id="shieldToggle" aria-label="Live protection" /><span class="slider"></span></label>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
+      <button class="btn" id="optBtn"><span data-icon="sliders" data-size="15"></span>Settings</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpis" id="kpis"></section>
+
+    <section class="row3">
+      <div class="card"><h3>Highest risk <span class="muted">last 24 hours</span></h3><div id="gaugeBox" class="gauge-box"></div><div id="gaugeNote" class="muted small center"></div></div>
+      <div class="card"><h3>Scans per day <span class="muted">last 7 days</span></h3><div id="timeline"></div>
+        <div class="legend"><span><i style="background:var(--safe)"></i>Safe</span><span><i style="background:var(--warn)"></i>Suspicious</span><span><i style="background:var(--danger)"></i>Malicious</span></div></div>
+      <div class="card"><h3>Verdict mix</h3><div class="donut-row"><div id="donut" class="donut-box"></div><div id="donutLegend" class="legend col"></div></div></div>
+    </section>
+
+    <section class="row3b">
+      <div class="card"><h3>Top detections <span class="muted">most frequent rules</span></h3><div id="topRules"></div></div>
+      <div class="card"><h3>MITRE ATT&amp;CK techniques seen</h3><div id="mitre"></div></div>
+      <div class="card"><h3>Entropy distribution <span class="muted">all scans</span></h3><div id="hist"></div><p class="muted small" style="margin-top:6px">Clusters at 7–8 are compressed media and archives; unexpected spikes deserve a look.</p></div>
+    </section>
+
+    <section class="card"><h3>Websites flagged <span class="muted" id="siteCount"></span></h3><div id="siteAlerts"></div></section>
+
+    <section class="card">
+      <h3>Scan history
+        <span class="tools">
+          <button class="btn sm" id="csvBtn"><span data-icon="download" data-size="13"></span>CSV</button>
+          <button class="btn sm" id="jsonBtn"><span data-icon="download" data-size="13"></span>JSON</button>
+          <button class="btn sm danger" id="clearBtn"><span data-icon="trash" data-size="13"></span>Clear</button>
+        </span>
+      </h3>
+      <div class="filters">
+        <div class="search"><span data-icon="search" data-size="14"></span><input id="q" type="search" placeholder="Search name, type, hash or URL" aria-label="Search scan history" /></div>
+        <div class="chips" id="chips">
+          <button class="chip active" data-f="ALL">All</button><button class="chip" data-f="SAFE">Safe</button><button class="chip" data-f="SUSPICIOUS">Suspicious</button><button class="chip" data-f="MALICIOUS">Malicious</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table id="tbl"><thead><tr>
+          <th data-s="timestamp">Time</th><th data-s="filename">File</th><th data-s="detectedType">Type</th><th data-s="sizeBytes">Size</th><th data-s="entropy">Entropy</th><th data-s="riskScore">Risk</th><th>Verdict</th><th>Action</th>
+        </tr></thead><tbody id="rows"></tbody></table>
+      </div>
+      <div id="tblEmpty"></div>
+    </section>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true"></aside>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

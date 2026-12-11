@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "SentinelGuard Pro — Live Malware & Forensic Shield",
+  "version": "3.1.0",
+  "description": "Real-time download interceptor with magic-byte, entropy, PE/ZIP structure and IOC analysis, phishing URL checks, and a local forensic dashboard.",
+  "minimum_chrome_version": "110",
+  "permissions": ["downloads", "storage", "notifications", "alarms", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "action": { "default_popup": "popup/popup.html", "default_title": "SentinelGuard Pro" },
+  "options_page": "options/options.html",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" }
+}
