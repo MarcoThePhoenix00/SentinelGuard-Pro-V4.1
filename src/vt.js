@@ -6,20 +6,18 @@ export const VT = { base: "https://www.virustotal.com/api/v3" };
 const TTL = { domain: 24 * 3600e3, file: 7 * 24 * 3600e3, miss: 3600e3 };
 let writeChain = Promise.resolve();
 const serialize = fn => (writeChain = writeChain.then(fn, fn));
-const slotStore = () => chrome.storage.session || chrome.storage.local;
 
 function takeSlot() {
   return serialize(async () => {
     const now = Date.now();
-    const store = slotStore();
-    const { vtSlots = [] } = await store.get("vtSlots");
+    const { vtSlots = [] } = await chrome.storage.local.get("vtSlots");
     const active = vtSlots.filter(t => now - t <= 60000);
     if (active.length < 4) {
       active.push(now);
-      await store.set({ vtSlots: active });
+      await chrome.storage.local.set({ vtSlots: active });
       return true;
     }
-    if (active.length !== vtSlots.length) await store.set({ vtSlots: active });
+    if (active.length !== vtSlots.length) await chrome.storage.local.set({ vtSlots: active });
     return false;
   });
 }
